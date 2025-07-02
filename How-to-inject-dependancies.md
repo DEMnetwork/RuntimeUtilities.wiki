@@ -42,7 +42,7 @@ import io.github.demnetwork.runtime.utils.memory.OffHeapMemoryStorage;
 public class Main3 {
     public static void main(String[] args) throws Exception {
         InjectedClassLoader icl = new InjectedClassLoader(new File("./myJar.jar").toURI().toURL(),
-                new File("./path/to/sjdb-1.0.0.jar").toURI().toURL());
+                new File("./path/to/sjdb-1.0.0.jar").toURI().toURL()); // Create a InjectedClassLoader
         Class<?> clazz = icl.loadClass("Test1");
         Object test1obj = clazz.getConstructor().newInstance();
         try {
@@ -56,5 +56,11 @@ public class Main3 {
         icl.close();
     }
 }
+```
+
+And you'd see something similar in the output to the following:
+
+```bash
+io.github.demnetwork.sjdb.DatabaseManager@37bba400
 ```
 
