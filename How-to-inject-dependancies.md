@@ -43,8 +43,8 @@ public class Main3 {
     public static void main(String[] args) throws Exception {
         InjectedClassLoader icl = new InjectedClassLoader(new File("./myJar.jar").toURI().toURL(),
                 new File("./path/to/sjdb-1.0.0.jar").toURI().toURL()); // Create a InjectedClassLoader
-        Class<?> clazz = icl.loadClass("Test1");
-        Object test1obj = clazz.getConstructor().newInstance();
+        Class<?> clazz = icl.loadClass("Test1"); // Load the class
+        Object test1obj = clazz.getConstructor().newInstance(); // Instantiate an Instance of the Class
         try {
             clazz.getDeclaredMethod("main").invoke(test1obj);
         } catch (InvocationTargetException e) {
@@ -53,7 +53,7 @@ public class Main3 {
             // It is very unlikely to trigger an exception, except if you forgot to add an JAR, or when multiple dependencies, you might have conflicts;
             e.printStackTrace();
         }
-        icl.close();
+        icl.close(); // Close the class Loader
     }
 }
 ```
